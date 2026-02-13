@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>DocManager - Documentos</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="brand">
+            <span class="brand-icon"></span>
+            <span>DocManager</span>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+            <!-- Retaining literal minimal controls if needed, but clean look implies icons usually -->
+            <div style="width: 32px; height: 32px; background: #e5e7eb; border-radius: 50%;"></div>
+        </div>
+    </header>
+
+    <!-- Sub Nav -->
+    <div class="sub-nav">
+        <a href="documentos.html" class="active">Documentos</a>
+        <a href="pruebas_grid.html">Pruebas</a>
+    </div>
+
+    <div class="container">
+        <!-- Section Title -->
+        <h1 class="section-title">Gestión Documental</h1>
+        <p class="section-desc">Administra, organiza y protege los activos digitales.</p>
+
+        <!-- Upload Card (Dotted Area) -->
+        <div class="upload-card">
+            <div class="upload-icon">&#8679;</div>
+            <div class="upload-text">Arrastra tus archivos aquí</div>
+            <div class="upload-subtext">Soporta archivos PDF, DOCX, XLSX (máx. 25MB)</div>
+
+            <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                + Seleccionar Archivos
+            </button>
+            <input type="file" id="fileInput" style="display: none;">
+        </div>
+
+        <!-- Section: Mis Documentos -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h2 style="font-size: 1.1rem; font-weight: 700;">Mis Documentos</h2>
+            <!-- Clean filter buttons could exist per theme, but sticking to literal: no extra functionality unless implied by design -->
+        </div>
+
+        <!-- Clean Table -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 45%;">Nombre</th>
+                        <th style="width: 25%;">Fecha</th>
+                        <th style="width: 15%;">Tamaño</th>
+                        <th style="text-align: right;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center;">
+                                <div class="file-icon icon-pdf">PDF</div>
+                                <div>
+                                    <div style="font-weight: 600; color: var(--text-main);">manual_usuario.pdf</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-secondary);">Contratos Legales
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-secondary">12 Oct 2023, 14:30</td>
+                        <td class="text-secondary">2.4 MB</td>
+                        <td style="text-align: right;">
+                            <button class="btn btn-pill" style="color: var(--text-secondary);">Editar</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div style="display: flex; align-items: center;">
+                                <div class="file-icon icon-doc">DOC</div>
+                                <div>
+                                    <div style="font-weight: 600; color: var(--text-main);">especificaciones.docx</div>
+                                    <div style="font-size: 0.75rem; color: var(--text-secondary);">Finanzas</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-secondary">15 Oct 2023, 09:15</td>
+                        <td class="text-secondary">845 KB</td>
+                        <td style="text-align: right;">
+                            <button class="btn btn-pill" style="color: var(--text-secondary);">Editar</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="margin-top: 1rem; text-align: right; color: var(--text-secondary); font-size: 0.8rem;">
+            Mostrando 2 de 24 documentos
+        </div>
+    </div>
+</body>
+
+</html>

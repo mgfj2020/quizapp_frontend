@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>DocManager - Quiz</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <span class="brand-icon"></span>
+            <span>DocManager</span>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+            <div style="width: 32px; height: 32px; background: #e5e7eb; border-radius: 50%;"></div>
+        </div>
+    </header>
+
+    <div class="sub-nav">
+        <a href="documentos.html">Documentos</a>
+        <a href="pruebas_grid.html" class="active">Pruebas</a>
+    </div>
+
+    <div class="container" style="max-width: 800px;">
+        <div style="margin-bottom: 2rem; text-align: center;">
+            <div style="font-size: 0.9rem; color: var(--text-secondary);">Pregunta 1 de 10</div>
+            <div class="progress-container">
+                <div class="progress-bar-fill" style="width: 10%;"></div>
+            </div>
+        </div>
+
+        <div class="card" style="padding: 2.5rem;">
+            <div
+                style="color: var(--primary); font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem;">
+                Gestión de Problemas
+            </div>
+
+            <h2 style="font-size: 1.5rem; font-weight: 700; color: var(--text-main); margin-bottom: 2rem;">
+                ¿Cuál es el propósito principal de los diagramas de árbol en la gestión de problemas?
+            </h2>
+
+            <div class="quiz-options">
+                <div class="option-card">
+                    <div class="option-letter">A</div>
+                    <div>Enumerar sub-causas de un problema.</div>
+                </div>
+
+                <div class="option-card selected"
+                    style="background: var(--primary-light); border-color: var(--primary);">
+                    <div class="option-letter"
+                        style="background: var(--primary); color: white; border-color: var(--primary);">B</div>
+                    <div style="font-weight: 600; color: var(--primary);">Alcanzar conclusiones positivas sobre una
+                        solución.</div>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-letter">C</div>
+                    <div>Medir la eficiencia de un equipo de trabajo.</div>
+                </div>
+
+                <div class="option-card">
+                    <div class="option-letter">D</div>
+                    <div>Controlar el avance de un proyecto.</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; display: flex; justify-content: space-between;">
+                <button class="btn">Anterior</button>
+                <button class="btn btn-primary btn-pill"
+                    style="padding: 0.75rem 2rem; font-size: 1rem;">Siguiente</button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
