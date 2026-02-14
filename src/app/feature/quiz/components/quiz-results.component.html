@@ -1,0 +1,107 @@
+<div class="container" style="max-width: 900px;" *ngIf="quiz() as q">
+    <div style="margin-bottom: 2rem;">
+        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+            <a routerLink="/quiz/quiz" style="color: inherit; text-decoration: none;">Documentos</a> >
+            {{ q.nombre }}
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+            <div>
+                <h1 class="section-title">Resultados del Examen</h1>
+                <p class="section-desc">Revisión detallada de tus respuestas.</p>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-size: 2rem; font-weight: 800; color: var(--primary);">{{ q.aciertos }}/{{
+                    q.total_preguntas }}</div>
+                <div style="font-size: 0.85rem; color: var(--text-secondary);">Puntuación Final</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Questions list -->
+    <div class="questions-results">
+        <div *ngFor="let item of q.preguntas; let i = index" class="card" style="margin-bottom: 1.5rem; padding: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+                <div
+                    style="text-transform: uppercase; font-size: 0.75rem; font-weight: 700; color: var(--primary); letter-spacing: 1px;">
+                    {{ item.chapter }} <span *ngIf="item.sub_chapter">/ {{ item.sub_chapter }}</span>
+                </div>
+                <div [class]="item.respuesta_correcta === item.respuesta_usuario ? 'status-badge status-available' : 'status-badge status-pending'"
+                    style="font-size: 0.7rem; padding: 0.25rem 0.75rem;">
+                    {{ item.respuesta_correcta === item.respuesta_usuario ? 'CORRECTO' : 'INCORRECTO' }}
+                </div>
+            </div>
+
+            <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--text-main);">
+                {{ i + 1 }}. {{ item.pregunta }}
+            </h3>
+
+            <div class="quiz-options">
+                <!-- Option A -->
+                <div class="option-card" [class.selected]="isUserSelection(item, 'A')"
+                    [class.correct]="isCorrect(item, 'A')"
+                    [class.incorrect]="isUserSelection(item, 'A') && !isCorrect(item, 'A')">
+                    <div class="option-letter">A</div>
+                    <div>{{ item.opcion_a }}</div>
+                </div>
+                <!-- Option B -->
+                <div class="option-card" [class.selected]="isUserSelection(item, 'B')"
+                    [class.correct]="isCorrect(item, 'B')"
+                    [class.incorrect]="isUserSelection(item, 'B') && !isCorrect(item, 'B')">
+                    <div class="option-letter">B</div>
+                    <div>{{ item.opcion_b }}</div>
+                </div>
+                <!-- Option C -->
+                <div class="option-card" [class.selected]="isUserSelection(item, 'C')"
+                    [class.correct]="isCorrect(item, 'C')"
+                    [class.incorrect]="isUserSelection(item, 'C') && !isCorrect(item, 'C')">
+                    <div class="option-letter">C</div>
+                    <div>{{ item.opcion_c }}</div>
+                </div>
+                <!-- Option D -->
+                <div class="option-card" [class.selected]="isUserSelection(item, 'D')"
+                    [class.correct]="isCorrect(item, 'D')"
+                    [class.incorrect]="isUserSelection(item, 'D') && !isCorrect(item, 'D')">
+                    <div class="option-letter">D</div>
+                    <div>{{ item.opcion_d }}</div>
+                </div>
+            </div>
+
+            <div *ngIf="item.explicacion"
+                style="margin-top: 1.5rem; padding: 1rem; background: #f0f7ff; border-radius: var(--radius-md); border-left: 4px solid var(--primary);">
+                <div
+                    style="font-weight: 700; font-size: 0.85rem; color: var(--primary); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <span>ℹ️</span> EXPLICACIÓN
+                </div>
+                <div style="font-size: 0.9rem; color: #1e40af; line-height: 1.5;">
+                    {{ item.explicacion }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div style="margin-top: 2rem; text-align: center; padding-bottom: 4rem;">
+        <a routerLink="/quiz/quiz" class="btn">Volver a Documentos</a>
+    </div>
+</div>
+
+<style>
+    .option-card.correct {
+        border-color: #10b981;
+        background-color: #ecfdf5;
+    }
+
+    .option-card.correct .option-letter {
+        background-color: #10b981;
+        color: white;
+    }
+
+    .option-card.incorrect {
+        border-color: #ef4444;
+        background-color: #fef2f2;
+    }
+
+    .option-card.incorrect .option-letter {
+        background-color: #ef4444;
+        color: white;
+    }
+</style>

@@ -24,6 +24,18 @@ export interface Quiz {
     score?: string; // For history e.g., "8/10"
 }
 
+export interface HistoryQuiz {
+    id: number;
+    nombre: string;
+    fecha_creacion: string;
+    aciertos: number;
+    total_preguntas: number;
+}
+
+export interface QuizListOut {
+    quizzes: HistoryQuiz[];
+}
+
 export interface QuizOption {
     letter: string;
     text: string;
@@ -37,4 +49,26 @@ export interface QuizQuestion {
     category: string;
     text: string;
     options: QuizOption[];
+}
+export interface QuestionDetail {
+    id: number;
+    pregunta: string;
+    opcion_a: string;
+    opcion_b: string;
+    opcion_c: string;
+    opcion_d: string;
+    respuesta_correcta: string;
+    respuesta_usuario?: string;
+    explicacion?: string;
+    chapter?: string;
+    sub_chapter?: string;
+}
+
+export interface QuizDetailOut {
+    id: number;
+    nombre: string;
+    fecha_creacion: string;
+    aciertos: number;
+    total_preguntas: number;
+    preguntas: QuestionDetail[];
 }

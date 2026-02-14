@@ -1,6 +1,7 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DocumentService } from '../services/document.service';
+import { Document } from '../../../core/models/app.models';
 
 @Component({
     selector: 'app-document-list',
@@ -11,6 +12,7 @@ import { DocumentService } from '../services/document.service';
 export class DocumentListComponent implements OnInit {
     documentService = inject(DocumentService);
     isUploading = signal(false);
+    selectedDocument = signal<Document | null>(null);
 
     ngOnInit() {
         this.documentService.loadDocuments();
@@ -29,5 +31,16 @@ export class DocumentListComponent implements OnInit {
                 event.target.value = ''; // Reset input
             }
         }
+    }
+
+    async showDetail(id: number) {
+        const doc = await this.documentService.getDocumentDetail(id);
+        if (doc) {
+            this.selectedDocument.set(doc);
+        }
+    }
+
+    closeModal() {
+        this.selectedDocument.set(null);
     }
 }

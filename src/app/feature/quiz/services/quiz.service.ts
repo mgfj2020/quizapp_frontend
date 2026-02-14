@@ -1,63 +1,58 @@
-import { Injectable, signal } from '@angular/core';
-import { Quiz, QuizQuestion } from '../../../core/models/app.models';
+import { Injectable, signal, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Quiz, QuizQuestion, Document, ApiResponse, QuizListOut, HistoryQuiz, QuizDetailOut } from '../../../core/models/app.models';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable({
     providedIn: 'root'
 })
 export class QuizService {
-    gridQuizzes = signal<Quiz[]>([
-        {
-            id: '1',
-            filename: 'scrum_master.pdf',
-            pageCount: 24,
-            quizVersion: '2.1',
-            status: 'Disponible'
-        },
-        {
-            id: '2',
-            filename: 'especificaciones.pdf',
-            pageCount: 12,
-            quizVersion: '1.0',
-            status: 'Disponible'
-        },
-        {
-            id: '3',
-            filename: 'guia_estilo.pdf',
-            pageCount: 48,
-            quizVersion: '3.5',
-            status: 'Disponible'
-        }
-    ]);
+    private http = inject(HttpClient);
+    private apiUrl = 'http://localhost:8000/documentos';
 
-    historyQuizzes = signal<Quiz[]>([
-        {
-            id: '1-1',
-            filename: 'scrum_master.pdf',
-            pageCount: 24,
-            quizVersion: '2.1',
-            status: 'Disponible',
-            generatedDate: '2024-02-13 10:19:51',
-            score: '8/10'
-        },
-        {
-            id: '1-2',
-            filename: 'scrum_master.pdf',
-            pageCount: 24,
-            quizVersion: '2.1',
-            status: 'Disponible',
-            generatedDate: '2024-02-12 17:54:15',
-            score: '0/10'
-        },
-        {
-            id: '1-3',
-            filename: 'scrum_master.pdf',
-            pageCount: 24,
-            quizVersion: '2.1',
-            status: 'Disponible',
-            generatedDate: '2024-02-12 17:48:32',
-            score: '5/10'
+    documents = signal<Document[]>([]);
+    historyQuizzes = signal<HistoryQuiz[]>([]);
+
+    async loadDocuments() {
+        try {
+            const response = await firstValueFrom(
+                this.http.get<ApiResponse<Document[]>>(`${this.apiUrl}/list`)
+            );
+            if (response.success) {
+                this.documents.set(response.data);
+            }
+        } catch (error) {
+            console.error('Error loading documents for quiz:', error);
         }
-    ]);
+    }
+
+    async loadQuizHistory(documentoId: number) {
+        try {
+            const response = await firstValueFrom(
+                this.http.get<ApiResponse<QuizListOut>>(`${this.apiUrl}/${documentoId}/quizzes`)
+            );
+            if (response.success) {
+                this.historyQuizzes.set(response.data.quizzes);
+            }
+        } catch (error) {
+            console.error('Error loading quiz history:', error);
+        }
+    }
+
+    async getQuizDetails(quizId: number) {
+        try {
+            const response = await firstValueFrom(
+                this.http.get<ApiResponse<QuizDetailOut>>(`${this.apiUrl}/quiz/${quizId}`)
+            );
+            if (response.success) {
+                return response.data;
+            }
+            return null;
+        } catch (error) {
+            console.error('Error fetching quiz details:', error);
+            return null;
+        }
+    }
 
     currentQuestion = signal<QuizQuestion>({
         id: 1,

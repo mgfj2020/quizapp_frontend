@@ -11,23 +11,22 @@
     </div>
 
     <div class="grid">
-        <div class="card" *ngFor="let quiz of quizService.gridQuizzes()">
+        <div class="card" *ngFor="let doc of quizService.documents()">
             <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
                 <div class="file-icon icon-pdf" style="width: 40px; height: 40px; font-size: 10px;">PDF</div>
                 <div>
-                    <div style="font-weight: 600;">{{ quiz.filename }}</div>
-                    <div style="font-size: 0.8rem; color: var(--text-secondary);">{{ quiz.pageCount }} Páginas • Quiz {{
-                        quiz.quizVersion }}</div>
+                    <div style="font-weight: 600;">{{ doc.filename }}</div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary);">Subido el {{ doc.upload_date |
+                        date:'short' }}</div>
                 </div>
             </div>
             <div
                 style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; border-top: 1px solid var(--border-light); padding-top: 1rem;">
                 <span
                     style="font-size: 0.75rem; color: #22c55e; font-weight: 600; background: #dcfce7; padding: 2px 8px; border-radius: 99px;">{{
-                    quiz.status }}</span>
-                <a [routerLink]="['/quiz', quiz.id, 'history']" class="btn btn-primary btn-pill"
-                    style="text-decoration: none;">Ver
-                    Examen</a>
+                    doc.estado }}</span>
+                <a [routerLink]="['/quiz', doc.id, 'history']" class="btn btn-primary btn-pill"
+                    style="text-decoration: none;">Ver Historial</a>
             </div>
         </div>
     </div>

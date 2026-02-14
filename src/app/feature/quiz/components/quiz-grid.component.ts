@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { QuizService } from '../services/quiz.service';
@@ -9,6 +9,10 @@ import { QuizService } from '../services/quiz.service';
     imports: [CommonModule, RouterLink],
     templateUrl: './quiz-grid.component.html'
 })
-export class QuizGridComponent {
+export class QuizGridComponent implements OnInit {
     quizService = inject(QuizService);
+
+    ngOnInit() {
+        this.quizService.loadDocuments();
+    }
 }

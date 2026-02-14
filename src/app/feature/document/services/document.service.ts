@@ -44,6 +44,18 @@ export class DocumentService {
         }
     }
 
+    async getDocumentDetail(id: number): Promise<Document | null> {
+        try {
+            const response = await firstValueFrom(
+                this.http.get<ApiResponse<Document>>(`${this.apiUrl}/show/${id}`)
+            );
+            return response.success ? response.data : null;
+        } catch (error) {
+            console.error('Error fetching document detail:', error);
+            return null;
+        }
+    }
+
     getFileType(filename: string): string {
         const ext = filename.split('.').pop()?.toUpperCase() || '';
         if (['PDF'].includes(ext)) return 'PDF';

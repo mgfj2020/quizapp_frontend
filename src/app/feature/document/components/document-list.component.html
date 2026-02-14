@@ -5,7 +5,7 @@
     <div class="upload-card" [class.uploading]="isUploading()">
         <div class="upload-icon" *ngIf="!isUploading()">&#8679;</div>
         <div class="upload-icon loading-spinner" *ngIf="isUploading()"></div>
-        
+
         <div class="upload-text">{{ isUploading() ? 'Subiendo archivo...' : 'Arrastra tus archivos aquí' }}</div>
         <div class="upload-subtext" *ngIf="!isUploading()">Soporta archivos PDF, DOCX, XLSX (máx. 25MB)</div>
 
@@ -33,8 +33,7 @@
                 <tr *ngFor="let doc of documentService.documents()">
                     <td>
                         <div style="display: flex; align-items: center;">
-                            <div class="file-icon"
-                                [ngClass]="{
+                            <div class="file-icon" [ngClass]="{
                                     'icon-pdf': documentService.getFileType(doc.filename) === 'PDF', 
                                     'icon-doc': documentService.getFileType(doc.filename) === 'DOC',
                                     'icon-xls': documentService.getFileType(doc.filename) === 'XLS'
@@ -50,7 +49,8 @@
                     <td class="text-secondary">{{ doc.upload_date }}</td>
                     <td class="text-secondary">{{ documentService.formatSize(doc.size) }}</td>
                     <td style="text-align: right;">
-                        <button class="btn btn-pill" style="color: var(--text-secondary);">Editar</button>
+                        <button class="btn btn-pill" (click)="showDetail(doc.id)"
+                            style="color: var(--primary);">Info</button>
                     </td>
                 </tr>
                 <tr *ngIf="documentService.documents().length === 0">
@@ -64,5 +64,46 @@
 
     <div style="margin-top: 1rem; text-align: right; color: var(--text-secondary); font-size: 0.8rem;">
         Total: {{ documentService.documents().length }} documentos
+    </div>
+
+    <!-- Modal de Detalles -->
+    <div class="modal-overlay" *ngIf="selectedDocument()" (click)="closeModal()">
+        <div class="modal-content" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+                <h3>Detalles del Documento</h3>
+                <button class="close-btn" (click)="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" *ngIf="selectedDocument() as doc">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <label>ID:</label>
+                        <span>{{ doc.id }}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Nombre:</label>
+                        <span>{{ doc.filename }}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Fecha de Carga:</label>
+                        <span>{{ doc.upload_date }}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Tamaño:</label>
+                        <span>{{ documentService.formatSize(doc.size) }}</span>
+                    </div>
+                    <div class="info-item">
+                        <label>Estado:</label>
+                        <span class="badge">{{ doc.estado }}</span>
+                    </div>
+                    <div class="info-item full">
+                        <label>Checksum (Hash):</label>
+                        <code class="hash-code">{{ doc.checksum }}</code>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" (click)="closeModal()">Cerrar</button>
+            </div>
+        </div>
     </div>
 </div>
