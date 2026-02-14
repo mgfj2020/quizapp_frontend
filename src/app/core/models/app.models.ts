@@ -1,10 +1,17 @@
+export interface ApiResponse<T> {
+    success: boolean;
+    message: string;
+    data: T;
+    error?: string;
+}
+
 export interface Document {
-    id: string;
-    name: string;
-    type: 'PDF' | 'DOC' | 'XLS';
-    date: string;
-    size: string;
-    category: string;
+    id: number;
+    filename: string;
+    upload_date: string;
+    checksum: string;
+    size: number;
+    estado: string;
 }
 
 export interface Quiz {

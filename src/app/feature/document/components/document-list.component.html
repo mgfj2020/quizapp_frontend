@@ -2,15 +2,17 @@
     <h1 class="section-title">Gestión Documental</h1>
     <p class="section-desc">Administra, organiza y protege los activos digitales.</p>
 
-    <div class="upload-card">
-        <div class="upload-icon">&#8679;</div>
-        <div class="upload-text">Arrastra tus archivos aquí</div>
-        <div class="upload-subtext">Soporta archivos PDF, DOCX, XLSX (máx. 25MB)</div>
+    <div class="upload-card" [class.uploading]="isUploading()">
+        <div class="upload-icon" *ngIf="!isUploading()">&#8679;</div>
+        <div class="upload-icon loading-spinner" *ngIf="isUploading()"></div>
+        
+        <div class="upload-text">{{ isUploading() ? 'Subiendo archivo...' : 'Arrastra tus archivos aquí' }}</div>
+        <div class="upload-subtext" *ngIf="!isUploading()">Soporta archivos PDF, DOCX, XLSX (máx. 25MB)</div>
 
-        <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
-            + Seleccionar Archivos
+        <button class="btn btn-primary" (click)="fileInput.click()" [disabled]="isUploading()">
+            {{ isUploading() ? 'Procesando...' : '+ Seleccionar Archivos' }}
         </button>
-        <input type="file" id="fileInput" style="display: none;">
+        <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none;">
     </div>
 
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
@@ -32,18 +34,28 @@
                     <td>
                         <div style="display: flex; align-items: center;">
                             <div class="file-icon"
-                                [ngClass]="{'icon-pdf': doc.type === 'PDF', 'icon-doc': doc.type === 'DOC'}">{{ doc.type
-                                }}</div>
+                                [ngClass]="{
+                                    'icon-pdf': documentService.getFileType(doc.filename) === 'PDF', 
+                                    'icon-doc': documentService.getFileType(doc.filename) === 'DOC',
+                                    'icon-xls': documentService.getFileType(doc.filename) === 'XLS'
+                                }">
+                                {{ documentService.getFileType(doc.filename) }}
+                            </div>
                             <div>
-                                <div style="font-weight: 600; color: var(--text-main);">{{ doc.name }}</div>
-                                <div style="font-size: 0.75rem; color: var(--text-secondary);">{{ doc.category }}</div>
+                                <div style="font-weight: 600; color: var(--text-main);">{{ doc.filename }}</div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary);">{{ doc.estado }}</div>
                             </div>
                         </div>
                     </td>
-                    <td class="text-secondary">{{ doc.date }}</td>
-                    <td class="text-secondary">{{ doc.size }}</td>
+                    <td class="text-secondary">{{ doc.upload_date }}</td>
+                    <td class="text-secondary">{{ documentService.formatSize(doc.size) }}</td>
                     <td style="text-align: right;">
                         <button class="btn btn-pill" style="color: var(--text-secondary);">Editar</button>
+                    </td>
+                </tr>
+                <tr *ngIf="documentService.documents().length === 0">
+                    <td colspan="4" style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                        No hay documentos cargados.
                     </td>
                 </tr>
             </tbody>
@@ -51,6 +63,6 @@
     </div>
 
     <div style="margin-top: 1rem; text-align: right; color: var(--text-secondary); font-size: 0.8rem;">
-        Mostrando {{ documentService.documents().length }} de 24 documentos
+        Total: {{ documentService.documents().length }} documentos
     </div>
 </div>

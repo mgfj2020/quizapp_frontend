@@ -375,3 +375,29 @@ tr:hover td {
     color: white;
     border-color: var(--primary);
 }
+
+/* Loading States */
+.upload-card.uploading {
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.loading-spinner {
+    border: 3px solid var(--primary-light);
+    border-top: 3px solid var(--primary);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}

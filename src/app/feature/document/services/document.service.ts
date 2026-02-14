@@ -1,26 +1,62 @@
-import { Injectable, signal } from '@angular/core';
-import { Document } from '../../../core/models/app.models';
+import { Injectable, signal, inject } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Document, ApiResponse } from '../../../core/models/app.models';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable({
     providedIn: 'root'
 })
 export class DocumentService {
-    documents = signal<Document[]>([
-        {
-            id: '1',
-            name: 'manual_usuario.pdf',
-            type: 'PDF',
-            category: 'Contratos Legales',
-            date: '12 Oct 2023, 14:30',
-            size: '2.4 MB'
-        },
-        {
-            id: '2',
-            name: 'especificaciones.docx',
-            type: 'DOC',
-            category: 'Finanzas',
-            date: '15 Oct 2023, 09:15',
-            size: '845 KB'
+    private http = inject(HttpClient);
+    private apiUrl = 'http://localhost:8000/documentos';
+
+    documents = signal<Document[]>([]);
+
+    async loadDocuments() {
+        try {
+            const response = await firstValueFrom(
+                this.http.get<ApiResponse<Document[]>>(`${this.apiUrl}/list`)
+            );
+            if (response.success) {
+                this.documents.set(response.data);
+            }
+        } catch (error) {
+            console.error('Error loading documents:', error);
         }
-    ]);
+    }
+
+    async uploadDocument(file: File) {
+        try {
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const response = await firstValueFrom(
+                this.http.post<ApiResponse<any>>(`${this.apiUrl}/upload`, formData)
+            );
+
+            if (response.success) {
+                await this.loadDocuments();
+            }
+            return response;
+        } catch (error) {
+            console.error('Error uploading document:', error);
+            throw error;
+        }
+    }
+
+    getFileType(filename: string): string {
+        const ext = filename.split('.').pop()?.toUpperCase() || '';
+        if (['PDF'].includes(ext)) return 'PDF';
+        if (['DOC', 'DOCX'].includes(ext)) return 'DOC';
+        if (['XLS', 'XLSX'].includes(ext)) return 'XLS';
+        return ext || 'FILE';
+    }
+
+    formatSize(bytes: number): string {
+        if (bytes === 0) return '0 Bytes';
+        const k = 1024;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
 }
