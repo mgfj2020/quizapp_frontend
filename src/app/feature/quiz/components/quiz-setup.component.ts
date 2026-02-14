@@ -1,10 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { QuizService } from '../services/quiz.service';
+import { TocItem } from '../../../core/models/app.models';
 
 interface ContentItem {
-    id: string;
+    id: number;
     title: string;
     page: number;
     level: number;
@@ -108,43 +109,95 @@ interface ContentItem {
             padding-bottom: 2rem;
         }
         .btn-create {
-            background: #93c5fd; /* Light blue like the button in image */
+            background: var(--primary); /* More saturated blue */
             color: white;
             border: none;
-            padding: 0.6rem 2.5rem;
-            border-radius: 4px;
+            padding: 0.8rem 2.5rem;
+            border-radius: 6px;
             font-weight: 600;
             cursor: pointer;
-            font-size: 0.85rem;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
         }
-        .btn-create:hover {
-            background: #60a5fa;
+        .btn-create:hover:not(:disabled) {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .btn-create:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        .btn-create:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            background: #94a3b8;
+        }
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
         }
     `]
 })
-export class QuizSetupComponent {
+export class QuizSetupComponent implements OnInit {
     quizService = inject(QuizService);
     router = inject(Router);
+    route = inject(ActivatedRoute);
 
-    tableOfContents = signal<ContentItem[]>([
-        { id: '1', title: 'Prefacio', page: 5, level: 0, expanded: false, selected: false },
-        {
-            id: '2', title: 'Introducción', page: 7, level: 0, expanded: true, selected: false,
-            children: [
-                { id: '2.1', title: 'Agilidad', page: 7, level: 1, selected: false },
-                { id: '2.2', title: 'Procesos y gestión predictiva', page: 9, level: 1, selected: false },
-                { id: '2.3', title: 'El Manifiesto Ágil', page: 13, level: 1, selected: false },
-                { id: '2.4', title: 'Origen de scrum', page: 14, level: 1, selected: false },
-                { id: '2.5', title: 'Desmontando la gestión de proyectos', page: 16, level: 1, selected: false },
-                { id: '2.6', title: 'Ingeniería secuencial', page: 18, level: 1, selected: false },
-                { id: '2.7', title: 'Gestión evolutiva: ingeniería concurrente y agilidad', page: 18, level: 1, selected: false },
-                { id: '2.8', title: 'Scrum', page: 19, level: 1, selected: false },
-            ]
-        },
-        { id: '3', title: 'PARTE I: EL CICLO SCRUM', page: 21, level: 0, expanded: false, selected: false },
-        { id: '4', title: 'PARTE II: PRINCIPIOS Y VALORES', page: 44, level: 0, expanded: false, selected: false },
-        { id: '5', title: 'APÉNDICE', page: 53, level: 0, expanded: false, selected: false },
-    ]);
+    documentoId = +(this.route.snapshot.paramMap.get('id') || 0);
+    tableOfContents = signal<ContentItem[]>([]);
+    isGenerating = signal(false);
+
+
+    async ngOnInit() {
+        if (this.documentoId) {
+            const tocResponse = await this.quizService.getToc(this.documentoId);
+            if (tocResponse) {
+                this.tableOfContents.set(this.buildTree(tocResponse.structure));
+            }
+        }
+    }
+
+    private buildTree(items: TocItem[]): ContentItem[] {
+        const itemMap = new Map<number, ContentItem>();
+        const roots: ContentItem[] = [];
+
+        // First pass: Create all items
+        items.forEach(item => {
+            itemMap.set(item.id, {
+                id: item.id,
+                title: item.titulo,
+                page: item.pagina_inicio,
+                level: item.nivel,
+                expanded: false,
+                selected: false,
+                children: []
+            });
+
+        });
+
+        // Second pass: Connect children to parents
+        items.forEach(item => {
+            const contentItem = itemMap.get(item.id)!;
+            if (item.id_padre && itemMap.has(item.id_padre)) {
+                itemMap.get(item.id_padre)!.children?.push(contentItem);
+            } else {
+                roots.push(contentItem);
+            }
+        });
+
+        return roots;
+    }
 
     toggleExpand(item: ContentItem) {
         item.expanded = !item.expanded;
@@ -157,8 +210,43 @@ export class QuizSetupComponent {
         }
     }
 
-    createExam() {
-        // Logic to create exam
-        this.router.navigate(['/quiz/new']);
+    async createExam() {
+        const selectedTopicIds: number[] = [];
+        const findSelected = (items: ContentItem[]) => {
+            items.forEach(item => {
+                if (item.selected) {
+                    selectedTopicIds.push(item.id);
+                }
+                if (item.children) {
+                    findSelected(item.children);
+                }
+            });
+        };
+
+        findSelected(this.tableOfContents());
+
+        if (selectedTopicIds.length === 0) {
+            alert('Por favor selecciona al menos un contenido.');
+            return;
+        }
+
+        this.isGenerating.set(true);
+        try {
+            const result = await this.quizService.generateQuiz({
+                documento_id: this.documentoId,
+                selected_topic_ids: selectedTopicIds
+            });
+
+            if (result) {
+                // Navigate to the newly created quiz to start it
+                this.router.navigate(['/quiz/new', result.quiz_id]);
+            } else {
+                alert('Error al generar el examen.');
+            }
+        } finally {
+            this.isGenerating.set(false);
+        }
     }
 }
+
+

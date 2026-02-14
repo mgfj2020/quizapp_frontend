@@ -14,11 +14,12 @@ export const QUIZ_ROUTES: Routes = [
         loadComponent: () => import('./components/quiz-history.component').then(m => m.QuizHistoryComponent)
     },
     {
-        path: 'quiz/new',
+        path: 'quiz/new/:id',
         loadComponent: () => import('./components/new-quiz.component').then(m => m.NewQuizComponent)
     },
+
     {
-        path: 'quiz/setup',
+        path: 'quiz/:id/setup',
         loadComponent: () => import('./components/quiz-setup.component').then(m => m.QuizSetupComponent)
     },
     {

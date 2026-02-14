@@ -1,6 +1,6 @@
 import { Injectable, signal, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Quiz, QuizQuestion, Document, ApiResponse, QuizListOut, HistoryQuiz, QuizDetailOut } from '../../../core/models/app.models';
+import { Quiz, QuizQuestion, Document, ApiResponse, QuizListOut, HistoryQuiz, QuizDetailOut, DocumentTocOut, QuizGenerateIn, QuizGenerateOut, QuizSubmitIn, QuizSubmitOut } from '../../../core/models/app.models';
 import { firstValueFrom } from 'rxjs';
 
 @Injectable({
@@ -54,7 +54,54 @@ export class QuizService {
         }
     }
 
+    async getToc(documentoId: number) {
+        try {
+            const response = await firstValueFrom(
+                this.http.get<ApiResponse<DocumentTocOut>>(`${this.apiUrl}/${documentoId}/toc`)
+            );
+            if (response.success) {
+                return response.data;
+            }
+            return null;
+        } catch (error) {
+            console.error('Error fetching TOC:', error);
+            return null;
+        }
+    }
+
+    async generateQuiz(data: QuizGenerateIn) {
+        try {
+            const response = await firstValueFrom(
+                this.http.post<ApiResponse<QuizGenerateOut>>(`${this.apiUrl}/generate-quiz`, data)
+            );
+            if (response.success) {
+                return response.data;
+            }
+            return null;
+        } catch (error) {
+            console.error('Error generating quiz:', error);
+            return null;
+        }
+    }
+
+    async submitQuiz(data: QuizSubmitIn) {
+        try {
+            const response = await firstValueFrom(
+                this.http.post<ApiResponse<QuizSubmitOut>>(`${this.apiUrl}/submit-quiz`, data)
+            );
+            if (response.success) {
+                return response.data;
+            }
+            return null;
+        } catch (error) {
+            console.error('Error submitting quiz:', error);
+            return null;
+        }
+    }
+
+
     currentQuestion = signal<QuizQuestion>({
+
         id: 1,
         total: 10,
         category: 'GESTIÓN DE PROBLEMAS',

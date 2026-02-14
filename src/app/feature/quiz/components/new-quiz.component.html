@@ -20,15 +20,19 @@
 
         <div class="quiz-options">
             <div *ngFor="let opt of quizService.currentQuestion().options" class="option-card"
-                [class.selected]="opt.selected">
+                [class.selected]="opt.selected" (click)="selectOption(opt.letter)" style="cursor: pointer;">
                 <div class="option-letter">{{ opt.letter }}</div>
                 <div>{{ opt.text }}</div>
             </div>
         </div>
 
+
         <div style="margin-top: 3rem; display: flex; justify-content: space-between;">
-            <button class="btn">Anterior</button>
-            <button class="btn btn-primary btn-pill" style="padding: 0.75rem 2rem; font-size: 1rem;">Siguiente</button>
+            <button class="btn" (click)="previous()">Anterior</button>
+            <button class="btn btn-primary btn-pill" (click)="next()" style="padding: 0.75rem 2rem; font-size: 1rem;">
+                {{ currentIndex() === (quiz()?.total_preguntas ?? 0) - 1 ? 'Finalizar' : 'Siguiente' }}
+            </button>
         </div>
+
     </div>
 </div>

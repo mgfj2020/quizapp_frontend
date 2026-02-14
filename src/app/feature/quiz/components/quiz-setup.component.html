@@ -30,8 +30,9 @@
     </div>
 
     <div class="footer-actions">
-        <button class="btn-create" (click)='createExam()'>
-            Crear examen
+        <button class="btn-create" (click)='createExam()' [disabled]="isGenerating()">
+            <div *ngIf="isGenerating()" class="spinner"></div>
+            <span>{{ isGenerating() ? 'Generando examen...' : 'Crear examen' }}</span>
         </button>
     </div>
 </div>

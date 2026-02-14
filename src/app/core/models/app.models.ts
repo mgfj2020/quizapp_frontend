@@ -72,3 +72,45 @@ export interface QuizDetailOut {
     total_preguntas: number;
     preguntas: QuestionDetail[];
 }
+
+export interface QuizGenerateIn {
+    documento_id: number;
+    selected_topic_ids: number[];
+}
+
+export interface QuizGenerateOut {
+    documento_id: number;
+    quiz_id: number;
+    count: number;
+}
+
+export interface TocItem {
+    id: number;
+    titulo: string;
+    pagina_inicio: number;
+    pagina_fin: number;
+    nivel: number;
+    id_padre?: number;
+}
+
+export interface DocumentTocOut {
+    structure: TocItem[];
+}
+
+export interface QuizAnswerIn {
+    pregunta_id: number;
+    respuesta_usuario: string;
+}
+
+export interface QuizSubmitIn {
+    quiz_id: number;
+    respuestas: QuizAnswerIn[];
+}
+
+export interface QuizSubmitOut {
+    aciertos: number;
+    total: number;
+    mensaje: string;
+}
+
+
