@@ -2,13 +2,40 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { QuizService } from '../services/quiz.service';
-import { QuizDetailOut, QuizQuestion } from '../../../core/models/app.models';
+import { QuizDetailOut } from '../../../core/models/app.models';
 
 @Component({
+    // ... (rest of metadata)
+
     selector: 'app-new-quiz',
     standalone: true,
     imports: [CommonModule],
-    templateUrl: './new-quiz.component.html'
+    templateUrl: './new-quiz.component.html',
+    styles: [`
+        .btn-submit {
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.2s ease;
+        }
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    `]
 })
 export class NewQuizComponent implements OnInit {
     quizService = inject(QuizService);
@@ -19,6 +46,8 @@ export class NewQuizComponent implements OnInit {
     quiz = signal<QuizDetailOut | null>(null);
     currentIndex = signal(0);
     userAnswers = new Map<number, string>();
+    isSubmitting = signal(false);
+
 
     async ngOnInit() {
         if (this.quizId) {
@@ -74,22 +103,29 @@ export class NewQuizComponent implements OnInit {
         const q = this.quiz();
         if (!q) return;
 
-        const respuestas = Array.from(this.userAnswers.entries()).map(([pregunta_id, respuesta_usuario]) => ({
-            pregunta_id,
-            respuesta_usuario
-        }));
+        this.isSubmitting.set(true);
+        try {
+            const respuestas = Array.from(this.userAnswers.entries()).map(([pregunta_id, respuesta_usuario]) => ({
+                pregunta_id,
+                respuesta_usuario
+            }));
 
-        const result = await this.quizService.submitQuiz({
-            quiz_id: this.quizId,
-            respuestas
-        });
+            const result = await this.quizService.submitQuiz({
+                quiz_id: this.quizId,
+                respuestas
+            });
 
-        if (result) {
-            this.router.navigate(['/quiz/results', this.quizId]);
-        } else {
-            alert('Error al enviar el examen.');
+            if (result) {
+                this.router.navigate(['/quiz', this.quizId, 'results']);
+            } else {
+
+                alert('Error al enviar el examen.');
+            }
+        } finally {
+            this.isSubmitting.set(false);
         }
     }
+
 
 
     previous() {

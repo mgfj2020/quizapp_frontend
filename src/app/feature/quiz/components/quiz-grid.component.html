@@ -1,7 +1,7 @@
 <div class="container">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
         <div>
-            <h1 class="section-title">Mis Pruebas</h1>
+            <h1 class="section-title">Mis Examen</h1>
             <p class="section-desc">Selecciona un archivo para iniciar el examen.</p>
         </div>
         <div style="position: relative;">
@@ -24,8 +24,6 @@
                     style="font-size: 0.75rem; color: #22c55e; font-weight: 600; background: #dcfce7; padding: 2px 8px; border-radius: 99px;">{{
                     doc.estado }}</span>
                 <div style="display: flex; gap: 0.5rem;">
-                    <a [routerLink]="['/quiz', doc.id, 'setup']" class="btn btn-primary btn-pill"
-                        style="text-decoration: none;">Nuevo Examen</a>
                     <a [routerLink]="['/quiz', doc.id, 'history']" class="btn btn-pill"
                         style="text-decoration: none; border: 1px solid var(--border-light); color: var(--text-main); background: white;">Ver
                         Historial</a>
