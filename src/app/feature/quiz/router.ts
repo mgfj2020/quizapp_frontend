@@ -16,5 +16,9 @@ export const QUIZ_ROUTES: Routes = [
     {
         path: 'quiz/new',
         loadComponent: () => import('./components/new-quiz.component').then(m => m.NewQuizComponent)
+    },
+    {
+        path: 'quiz/setup',
+        loadComponent: () => import('./components/quiz-setup.component').then(m => m.QuizSetupComponent)
     }
 ];

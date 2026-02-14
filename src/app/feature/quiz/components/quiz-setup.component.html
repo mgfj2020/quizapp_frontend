@@ -1,0 +1,37 @@
+<div class="container">
+    <div style="margin-bottom: 2rem;">
+        <h1 class="section-title">Tabla de contenidos</h1>
+        <p class="section-desc">Selecciona los contenidos para iniciar el examen.</p>
+    </div>
+
+    <div class="content-card">
+        <ng-container *ngFor="let item of tableOfContents()">
+            <!-- Parent Item -->
+            <div class="item-row">
+                <div class="checkbox-custom" [class.checked]="item.selected" (click)="toggleSelect(item)"></div>
+                <div class="item-title parent" [class.active]="item.expanded">{{ item.title }}</div>
+                <div class="page-info">Pág. {{ item.page }}</div>
+                <div class="expand-icon" (click)="toggleExpand(item)">
+                    <span *ngIf="item.expanded" style="font-size: 10px;">▲</span>
+                    <span *ngIf="!item.expanded" style="font-size: 10px;">▼</span>
+                </div>
+            </div>
+
+            <!-- Children Items -->
+            <ng-container *ngIf="item.expanded">
+                <div class="item-row child" *ngFor="let child of item.children">
+                    <div class="checkbox-custom" [class.checked]="child.selected" (click)="toggleSelect(child)"></div>
+                    <div class="item-title">{{ child.title }}</div>
+                    <div class="page-info child">Pág. {{ child.page }}</div>
+                    <div style="width: 14px;"></div> <!-- Spacer -->
+                </div>
+            </ng-container>
+        </ng-container>
+    </div>
+
+    <div class="footer-actions">
+        <button class="btn-create" (click)='createExam()'>
+            Crear examen
+        </button>
+    </div>
+</div>

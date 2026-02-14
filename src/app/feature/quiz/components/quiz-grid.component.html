@@ -5,8 +5,8 @@
             <p class="section-desc">Selecciona un archivo para iniciar el examen.</p>
         </div>
         <div style="position: relative;">
-            <input type="text" placeholder="Buscar pruebas..."
-                style="padding: 0.5rem 1rem; border: 1px solid var(--border-light); border-radius: var(--radius-md); width: 250px;">
+            <a [routerLink]="['/quiz', 'setup']" class="btn btn-primary btn-pill" style="text-decoration: none;">Nuevo
+                Examen</a>
         </div>
     </div>
 
