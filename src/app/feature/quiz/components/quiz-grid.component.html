@@ -1,0 +1,34 @@
+<div class="container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div>
+            <h1 class="section-title">Mis Pruebas</h1>
+            <p class="section-desc">Selecciona un archivo para iniciar el examen.</p>
+        </div>
+        <div style="position: relative;">
+            <input type="text" placeholder="Buscar pruebas..."
+                style="padding: 0.5rem 1rem; border: 1px solid var(--border-light); border-radius: var(--radius-md); width: 250px;">
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="card" *ngFor="let quiz of quizService.gridQuizzes()">
+            <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
+                <div class="file-icon icon-pdf" style="width: 40px; height: 40px; font-size: 10px;">PDF</div>
+                <div>
+                    <div style="font-weight: 600;">{{ quiz.filename }}</div>
+                    <div style="font-size: 0.8rem; color: var(--text-secondary);">{{ quiz.pageCount }} Páginas • Quiz {{
+                        quiz.quizVersion }}</div>
+                </div>
+            </div>
+            <div
+                style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; border-top: 1px solid var(--border-light); padding-top: 1rem;">
+                <span
+                    style="font-size: 0.75rem; color: #22c55e; font-weight: 600; background: #dcfce7; padding: 2px 8px; border-radius: 99px;">{{
+                    quiz.status }}</span>
+                <a [routerLink]="['/quiz', quiz.id, 'history']" class="btn btn-primary btn-pill"
+                    style="text-decoration: none;">Ver
+                    Examen</a>
+            </div>
+        </div>
+    </div>
+</div>

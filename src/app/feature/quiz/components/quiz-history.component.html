@@ -1,0 +1,26 @@
+<div class="container" style="max-width: 900px;">
+    <div style="margin-bottom: 2rem;">
+        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Documentos >
+            scrum_master.pdf</div>
+        <h1 class="section-title">Pruebas Anteriores</h1>
+    </div>
+
+    <div
+        style="background: white; border-radius: var(--radius-lg); padding: 1.5rem; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);">
+        <!-- List Items -->
+        <div class="history-item" style="border: none; background: #f9fafb; margin-bottom: 1rem;"
+            *ngFor="let h of quizService.historyQuizzes()">
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <div class="file-icon icon-pdf">PDF</div>
+                <div>
+                    <div style="font-weight: 600;">Quiz: {{ h.filename }} ({{ h.generatedDate | date:'shortTime' }})
+                    </div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">Generado el {{ h.generatedDate }} •
+                        Resultado: {{ h.score }}</div>
+                </div>
+            </div>
+            <a [routerLink]="['/quiz', 'new']" class="btn btn-primary btn-pill" style="text-decoration: none;">Iniciar
+                Quiz</a>
+        </div>
+    </div>
+</div>

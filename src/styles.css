@@ -1,1 +1,377 @@
-/* You can add global styles to this file, and also import other style files */
+/* Modern Light SaaS Theme (DocManager / EduEvalPro) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary: #2563eb;
+    --primary-light: #eff6ff;
+    --text-main: #1f2937;
+    --text-secondary: #6b7280;
+    --bg-body: #f3f4f6;
+    --bg-card: #ffffff;
+    --border-light: #e5e7eb;
+    --border-dashed: #d1d5db;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* App Header (DocManager Light Style) */
+.app-header {
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-light);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-main);
+}
+
+.brand-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--primary);
+    border-radius: var(--radius-sm);
+    display: inline-block;
+    /* Simple document icon simulation */
+    position: relative;
+}
+
+.brand-icon::after {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    background: white;
+    opacity: 0.2;
+    border-radius: 2px;
+}
+
+.sub-nav {
+    background: var(--bg-card);
+    padding: 0.75rem 0;
+    text-align: center;
+    border-bottom: 1px solid var(--border-light);
+    font-weight: 500;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.sub-nav a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    position: relative;
+    padding-bottom: 0.25rem;
+    transition: color 0.2s;
+    cursor: pointer;
+}
+
+.sub-nav a:hover,
+.sub-nav a.active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.sub-nav a.active::after {
+    content: '';
+    position: absolute;
+    bottom: -0.75rem;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--primary);
+}
+
+/* Layout */
+.container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-bottom: 0.5rem;
+}
+
+.section-desc {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+}
+
+/* Upload Area (DocManager Dotted Style) */
+.upload-card {
+    background: var(--bg-card);
+    border: 2px dashed var(--border-dashed);
+    border-radius: var(--radius-lg);
+    padding: 3rem;
+    text-align: center;
+    background-color: #fafafa;
+    transition: background-color 0.2s, border-color 0.2s;
+    cursor: pointer;
+    margin-bottom: 2rem;
+}
+
+.upload-card:hover {
+    background-color: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.upload-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 24px;
+}
+
+.upload-text {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.upload-subtext {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    max-width: 300px;
+    margin: 0 auto 1.5rem;
+}
+
+/* Tables (Clean & Spacious) */
+.table-container {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #f9fafb;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    padding: 1rem 1.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-light);
+}
+
+td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: middle;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: #f9fafb;
+}
+
+.file-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.7rem;
+    margin-right: 0.75rem;
+}
+
+.icon-pdf {
+    background: #fee2e2;
+    color: #ef4444;
+}
+
+.icon-doc {
+    background: #dbeafe;
+    color: #3b82f6;
+}
+
+/* Blue for doc */
+.icon-xls {
+    background: #dcfce7;
+    color: #22c55e;
+}
+
+/* Green for xls */
+
+/* Buttons */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-light);
+    background: white;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.875rem;
+}
+
+.btn:hover {
+    background: #f9fafb;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: 1px solid var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.btn-pill {
+    border-radius: 9999px;
+    padding: 0.35rem 1rem;
+    font-size: 0.75rem;
+}
+
+/* Cards (Grid & Panels) */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+/* History List Items */
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: white;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    margin-bottom: 0.75rem;
+    transition: background 0.2s;
+}
+
+.history-item:hover {
+    background: #f9fafb;
+}
+
+/* Quiz Specifics */
+.quiz-header {
+    margin-bottom: 2rem;
+}
+
+.progress-container {
+    height: 8px;
+    background: var(--border-light);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 1rem 0;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 10%;
+    border-radius: 999px;
+}
+
+.option-card {
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.option-card:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.option-letter {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-dashed);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.option-card.selected .option-letter {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}

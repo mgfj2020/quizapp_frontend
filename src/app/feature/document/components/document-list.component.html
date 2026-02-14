@@ -1,0 +1,56 @@
+<div class="container">
+    <h1 class="section-title">Gestión Documental</h1>
+    <p class="section-desc">Administra, organiza y protege los activos digitales.</p>
+
+    <div class="upload-card">
+        <div class="upload-icon">&#8679;</div>
+        <div class="upload-text">Arrastra tus archivos aquí</div>
+        <div class="upload-subtext">Soporta archivos PDF, DOCX, XLSX (máx. 25MB)</div>
+
+        <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+            + Seleccionar Archivos
+        </button>
+        <input type="file" id="fileInput" style="display: none;">
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h2 style="font-size: 1.1rem; font-weight: 700;">Mis Documentos</h2>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 45%;">Nombre</th>
+                    <th style="width: 25%;">Fecha</th>
+                    <th style="width: 15%;">Tamaño</th>
+                    <th style="text-align: right;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let doc of documentService.documents()">
+                    <td>
+                        <div style="display: flex; align-items: center;">
+                            <div class="file-icon"
+                                [ngClass]="{'icon-pdf': doc.type === 'PDF', 'icon-doc': doc.type === 'DOC'}">{{ doc.type
+                                }}</div>
+                            <div>
+                                <div style="font-weight: 600; color: var(--text-main);">{{ doc.name }}</div>
+                                <div style="font-size: 0.75rem; color: var(--text-secondary);">{{ doc.category }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="text-secondary">{{ doc.date }}</td>
+                    <td class="text-secondary">{{ doc.size }}</td>
+                    <td style="text-align: right;">
+                        <button class="btn btn-pill" style="color: var(--text-secondary);">Editar</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top: 1rem; text-align: right; color: var(--text-secondary); font-size: 0.8rem;">
+        Mostrando {{ documentService.documents().length }} de 24 documentos
+    </div>
+</div>
