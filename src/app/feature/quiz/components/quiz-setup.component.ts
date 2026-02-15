@@ -2,6 +2,7 @@ import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { QuizService } from '../services/quiz.service';
+import { DocumentService } from '../../document/services/document.service';
 import { TocItem } from '../../../core/models/app.models';
 
 interface ContentItem {
@@ -151,19 +152,52 @@ interface ContentItem {
 })
 export class QuizSetupComponent implements OnInit {
     quizService = inject(QuizService);
+    documentService = inject(DocumentService);
     router = inject(Router);
     route = inject(ActivatedRoute);
 
-    documentoId = +(this.route.snapshot.paramMap.get('id') || 0);
+    documentoId = 0;
+    documentName = signal<string>('Buscando documento...');
     tableOfContents = signal<ContentItem[]>([]);
     isGenerating = signal(false);
 
+    ngOnInit() {
+        this.route.paramMap.subscribe(params => {
+            const id = +(params.get('id') || 0);
+            if (id) {
+                this.documentoId = id;
+                this.loadComponentData();
+            } else {
+                this.documentName.set('Error: ID inválido');
+            }
+        });
+    }
 
-    async ngOnInit() {
-        if (this.documentoId) {
+    private async loadComponentData() {
+        try {
+            // 1. Cargar TOC
             const tocResponse = await this.quizService.getToc(this.documentoId);
             if (tocResponse) {
                 this.tableOfContents.set(this.buildTree(tocResponse.structure));
+            }
+
+            // 2. Cargar nombre (Caché local)
+            const cachedDoc = this.documentService.documents().find(d => d.id === this.documentoId);
+            if (cachedDoc) {
+                this.documentName.set(cachedDoc.filename);
+            }
+
+            // 3. Cargar nombre (Servidor)
+            const doc = await this.documentService.getDocumentDetail(this.documentoId);
+            if (doc) {
+                this.documentName.set(doc.filename);
+            } else if (!cachedDoc) {
+                this.documentName.set('Documento no encontrado');
+            }
+        } catch (error) {
+            console.error('Error in QuizSetupComponent:', error);
+            if (this.documentName() === 'Buscando documento...') {
+                this.documentName.set('Error al cargar');
             }
         }
     }
@@ -248,5 +282,3 @@ export class QuizSetupComponent implements OnInit {
         }
     }
 }
-
-

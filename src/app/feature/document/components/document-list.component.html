@@ -2,14 +2,19 @@
     <h1 class="section-title">Gestión Documental</h1>
     <p class="section-desc">Administra, organiza y protege los activos digitales.</p>
 
-    <div class="upload-card" [class.uploading]="isUploading()">
-        <div class="upload-icon" *ngIf="!isUploading()">&#8679;</div>
+    <div class="upload-card" [class.uploading]="isUploading()" [class.dragging]="isDragging()"
+        (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDrop($event)">
+        <div class="upload-icon" *ngIf="!isUploading() && !isDragging()">&#8679;</div>
+        <div class="upload-icon" *ngIf="isDragging() && !isUploading()">📥</div>
         <div class="upload-icon loading-spinner" *ngIf="isUploading()"></div>
 
-        <div class="upload-text">{{ isUploading() ? 'Subiendo archivo...' : 'Arrastra tus archivos aquí' }}</div>
+        <div class="upload-text">
+            {{ isUploading() ? 'Subiendo archivo...' : (isDragging() ? 'Suelta el archivo para subir' : 'Arrastra tus
+            archivos aquí') }}
+        </div>
         <div class="upload-subtext" *ngIf="!isUploading()">Soporta archivos PDF, DOCX, XLSX (máx. 25MB)</div>
 
-        <button class="btn btn-primary" (click)="fileInput.click()" [disabled]="isUploading()">
+        <button class="btn btn-primary" (click)="fileInput.click()" [disabled]="isUploading() || isDragging()">
             {{ isUploading() ? 'Procesando...' : '+ Seleccionar Archivos' }}
         </button>
         <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none;">
@@ -42,7 +47,8 @@
                             </div>
                             <div>
                                 <div style="font-weight: 600; color: var(--text-main);">{{ doc.filename }}</div>
-                                <div style="font-size: 0.75rem; color: var(--text-secondary);">{{ doc.estado }}</div>
+                                <div class="status-badge" style="margin-top: 4px;"
+                                    [ngClass]="getStatusClass(doc.estado)">{{ doc.estado }}</div>
                             </div>
                         </div>
                     </td>
@@ -93,7 +99,7 @@
                     </div>
                     <div class="info-item">
                         <label>Estado:</label>
-                        <span class="badge">{{ doc.estado }}</span>
+                        <span class="status-badge" [ngClass]="getStatusClass(doc.estado)">{{ doc.estado }}</span>
                     </div>
                     <div class="info-item full">
                         <label>Checksum (Hash):</label>

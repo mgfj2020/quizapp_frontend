@@ -2,10 +2,6 @@ import { Routes } from '@angular/router';
 
 export const QUIZ_ROUTES: Routes = [
     {
-        path: 'dashboard',
-        loadComponent: () => import('./components/dashboard.component').then(m => m.DashboardComponent)
-    },
-    {
         path: 'quiz',
         loadComponent: () => import('./components/quiz-grid.component').then(m => m.QuizGridComponent)
     },

@@ -1,9 +1,17 @@
 <div class="container" style="max-width: 900px;">
+    <nav class="breadcrumb">
+        <a routerLink="/">Inicio</a>
+        <span class="separator">></span>
+        <a routerLink="/quiz">Exámenes</a>
+        <span class="separator">></span>
+        <span>{{ filename() }}</span>
+        <span class="separator">></span>
+        <span class="current">Historial</span>
+    </nav>
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
         <div>
-            <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Documentos >
-                {{ filename }}</div>
-            <h1 class="section-title">Pruebas Anteriores</h1>
+            <h1 class="section-title">Exámenes Anteriores</h1>
+            <p class="section-desc">Exámenes realizados para el documento {{ filename() }}</p>
         </div>
         <a [routerLink]="['/quiz', documentoId, 'setup']" class="btn btn-primary btn-pill"
             style="text-decoration: none;">Nuevo Examen</a>

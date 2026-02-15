@@ -1,6 +1,15 @@
 <div class="container">
+    <nav class="breadcrumb">
+        <a routerLink="/">Inicio</a>
+        <span class="separator">></span>
+        <a routerLink="/quiz">Exámenes</a>
+        <span class="separator">></span>
+        <span>{{ documentName() }}</span>
+        <span class="separator">></span>
+        <span class="current">Configuración</span>
+    </nav>
     <div style="margin-bottom: 2rem;">
-        <h1 class="section-title">Tabla de contenidos</h1>
+        <h1 class="section-title">{{ documentName() }}</h1>
         <p class="section-desc">Selecciona los contenidos para iniciar el examen.</p>
     </div>
 

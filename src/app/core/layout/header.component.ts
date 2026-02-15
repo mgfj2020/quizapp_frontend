@@ -7,7 +7,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
     imports: [RouterLink, RouterLinkActive],
     template: `
     <header class="app-header">
-        <div class="brand">
+        <div class="brand" routerLink="/" style="cursor: pointer;">
             <span class="brand-icon"></span>
             <span>DocManager</span>
         </div>
@@ -17,7 +17,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
     </header>
     <div class="sub-nav">
         <a routerLink="/documents" routerLinkActive="active">Documentos</a>
-        <a routerLink="/quiz" routerLinkActive="active">Pruebas</a>
+        <a routerLink="/quiz" routerLinkActive="active">Exámenes</a>
     </div>
   `
 })

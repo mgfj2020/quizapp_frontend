@@ -1,9 +1,14 @@
 <div class="container" style="max-width: 900px;" *ngIf="quiz() as q">
+    <nav class="breadcrumb">
+        <a routerLink="/">Inicio</a>
+        <span class="separator">></span>
+        <a routerLink="/quiz">Exámenes</a>
+        <span class="separator">></span>
+        <span>{{ q.nombre }}</span>
+        <span class="separator">></span>
+        <span class="current">Resultados</span>
+    </nav>
     <div style="margin-bottom: 2rem;">
-        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
-            <a routerLink="/quiz" style="color: inherit; text-decoration: none;">Documentos</a> >
-            {{ q.nombre }}
-        </div>
         <div style="display: flex; justify-content: space-between; align-items: flex-end;">
             <div>
                 <h1 class="section-title">Resultados del Examen</h1>
@@ -80,7 +85,7 @@
     </div>
 
     <div style="margin-top: 2rem; text-align: center; padding-bottom: 4rem;">
-        <a routerLink="/quiz" class="btn">Volver a Documentos</a>
+        <a routerLink="/quiz" class="btn">Volver a Mi Lista</a>
     </div>
 </div>
 

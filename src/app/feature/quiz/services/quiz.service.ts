@@ -19,7 +19,11 @@ export class QuizService {
                 this.http.get<ApiResponse<Document[]>>(`${this.apiUrl}/list`)
             );
             if (response.success) {
-                this.documents.set(response.data);
+                // Solo mostramos documentos con estado 'completado' en la sección de pruebas.
+                const processedDocs = response.data.filter(doc =>
+                    doc.estado?.toLowerCase() === 'completado'
+                );
+                this.documents.set(processedDocs);
             }
         } catch (error) {
             console.error('Error loading documents for quiz:', error);

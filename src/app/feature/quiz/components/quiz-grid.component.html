@@ -1,14 +1,19 @@
 <div class="container">
+    <nav class="breadcrumb">
+        <a routerLink="/">Inicio</a>
+        <span class="separator">></span>
+        <span class="current">Exámenes</span>
+    </nav>
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
         <div>
-            <h1 class="section-title">Mis Examen</h1>
-            <p class="section-desc">Selecciona un archivo para iniciar el examen.</p>
+            <h1 class="section-title">Mis Exámenes</h1>
+            <p class="section-desc">Selecciona un archivo para iniciar un examen.</p>
         </div>
         <div style="position: relative;">
         </div>
     </div>
 
-    <div class="grid">
+    <div class="grid" *ngIf="quizService.documents().length > 0">
         <div class="card" *ngFor="let doc of quizService.documents()">
             <div style="display: flex; gap: 1rem; margin-bottom: 1rem;">
                 <div class="file-icon icon-pdf" style="width: 40px; height: 40px; font-size: 10px;">PDF</div>
@@ -20,15 +25,23 @@
             </div>
             <div
                 style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; border-top: 1px solid var(--border-light); padding-top: 1rem;">
-                <span
-                    style="font-size: 0.75rem; color: #22c55e; font-weight: 600; background: #dcfce7; padding: 2px 8px; border-radius: 99px;">{{
-                    doc.estado }}</span>
-                <div style="display: flex; gap: 0.5rem;">
+                <div style="display: flex; justify-content: space-between; width: 100%;">
+                    <a [routerLink]="['/quiz', doc.id, 'setup']" class="btn btn-primary btn-pill"
+                        style="text-decoration: none;">Nuevo Examen</a>
                     <a [routerLink]="['/quiz', doc.id, 'history']" class="btn btn-pill"
-                        style="text-decoration: none; border: 1px solid var(--border-light); color: var(--text-main); background: white;">Ver
-                        Historial</a>
+                        style="text-decoration: none; border: 1px solid var(--border-light); color: var(--text-main); background: white;">Historial</a>
                 </div>
             </div>
         </div>
+    </div>
+
+    <div *ngIf="quizService.documents().length === 0"
+        style="text-align: center; padding: 4rem 2rem; background: white; border-radius: var(--radius-lg); border: 1px solid var(--border-light); margin-top: 2rem;">
+        <div style="font-size: 3rem; margin-bottom: 1rem;">📝</div>
+        <h3 style="color: var(--text-main); margin-bottom: 0.5rem;">No hay documentos listos</h3>
+        <p style="color: var(--text-secondary);">Sube documentos en la sección de Gestión y espera a que sean procesados
+            para iniciar un examen.</p>
+        <a routerLink="/documents" class="btn btn-primary" style="margin-top: 1.5rem; text-decoration: none;">Ir a
+            Documentos</a>
     </div>
 </div>

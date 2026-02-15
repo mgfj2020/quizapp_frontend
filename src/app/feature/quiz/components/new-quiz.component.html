@@ -1,5 +1,14 @@
 <div class="container" style="max-width: 800px;">
-    <div style="margin-bottom: 2rem; text-align: center;">
+    <nav class="breadcrumb">
+        <a routerLink="/">Inicio</a>
+        <span class="separator">></span>
+        <a routerLink="/quiz">Exámenes</a>
+        <span class="separator">></span>
+        <span>{{ quiz()?.nombre }}</span>
+        <span class="separator">></span>
+        <span class="current">Examen</span>
+    </nav>
+    <div class="quiz-header" style="margin-bottom: 2rem; text-align: center;">
         <div style="font-size: 0.9rem; color: var(--text-secondary);">Pregunta {{ quizService.currentQuestion().id }} de
             {{ quizService.currentQuestion().total }}</div>
         <div class="progress-container">
