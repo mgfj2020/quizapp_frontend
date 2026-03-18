@@ -2,13 +2,18 @@ import { Injectable, signal, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Document, ApiResponse } from '../../../core/models/app.models';
 import { firstValueFrom } from 'rxjs';
+import { ConfigService } from '../../../core/services/config.service';
 
 @Injectable({
     providedIn: 'root'
 })
 export class DocumentService {
     private http = inject(HttpClient);
-    private apiUrl = 'http://localhost:8000/documentos';
+    private configService = inject(ConfigService);
+    
+    private get apiUrl() {
+        return `${this.configService.apiUrl}/documentos`;
+    }
 
     documents = signal<Document[]>([]);
 
